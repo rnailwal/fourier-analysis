@@ -1,0 +1,48 @@
+html { --ink:#182633; --accent:#155e66; --rule:#d5dee1; }
+body { background:white; color:var(--ink); }
+main.content { font: 1.12rem/1.72 Georgia, "Times New Roman", serif; min-width:0; padding-bottom:3rem; }
+main h1, main h2, main h3, .sidebar-title { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing:-.022em; color:var(--ink); }
+main h1, main .title { font-size:clamp(2rem,4vw,2.85rem); line-height:1.16; }
+main h2 { font-size:1.7rem; margin-top:2.3rem; border-bottom:1px solid var(--rule); padding-bottom:.48rem; }
+main h3 { font-size:1.34rem; margin-top:1.9rem; }
+main a, #quarto-sidebar a.active, #TOC a.active, .nav-page a { color:var(--accent) !important; text-underline-offset:.16em; }
+main a:hover { text-decoration-thickness:2px; }
+#quarto-sidebar { background:white; border-right:1px solid var(--rule); }
+.sidebar-title { font-size:1.37rem; line-height:1.24; }
+.sidebar-item { padding:.24rem 0; }
+#TOC, .sidebar-navigation, .nav-page, table, .callout { font-family:system-ui,sans-serif; }
+#TOC { line-height:1.45; }
+.theorem { margin:1.6rem 0 1rem; padding:1rem 1.15rem; border-left:3px solid var(--accent); background:#f5f9f9; }
+.theorem p:last-child, .proof p:last-child { margin-bottom:0; }
+.theorem-title, .proof-title { color:#104f56; }
+.proof { margin:1rem 0 1.75rem; }
+main li { margin:.42rem 0; padding-left:.15rem; }
+main table { font-size:.86em; line-height:1.45; }
+main table thead { background:#f2f6f7; }
+.math.display, mjx-container[display="true"] { display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.22rem 0; }
+main .math.display mjx-container[display="true"] { margin:.4em 0!important; }
+main .quarto-float, main .quarto-figure, main .quarto-layout-panel { max-width:100%; }
+@media(max-width:760px){
+ main.content { font-size:1.035rem; line-height:1.63; }
+ main h2 {font-size:1.45rem;}
+ .theorem {padding:.8rem;}
+ main table {font-size:.78em;}
+ main td, main th {padding:.3em!important;}
+ main ol, main ul {padding-left:1.3rem;}
+}
+@media print { .theorem {break-inside:avoid;} main.content {font-size:11pt;} }
+/* Keep equation tags in the same scroll area as their formulas. */
+main .math.display mjx-container[jax="SVG"] {
+  overflow:visible;
+  width:max-content;
+  min-width:100%;
+  max-width:none;
+}
+main .math.display mjx-container[jax="SVG"] svg { max-width:none; }
+@media(max-width:480px) {
+ main .math.display {font-size:.91em;}
+}
+@media(max-width:480px) {
+ main .theorem .math.display {margin-inline:-.6rem;}
+ main [id^="eq-"] .math.display {padding-right:.35rem;}
+}

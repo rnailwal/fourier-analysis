@@ -1,0 +1,64 @@
+## The Dirichlet kernel
+
+Use normalized convolution $(f*g)(t)=\int f(t-s)g(s)\,dm(s)$. Inserting @eq-coefficient into the finite sum and changing variables yields
+$$
+S_N f=f*D_N,\qquad D_N(s)=\sum_{|n|\le N}e^{ins}
+=\frac{\sin((N+1/2)s)}{\sin(s/2)}.
+$$ {#eq-dir}
+The quotient follows by summing a geometric progression, with value $2N+1$ at zero by continuity. Its integral is one. Young's inequality gives $\|S_N f\|_p\le\|D_N\|_1\|f\|_p$ by integrating translates of $f$ against $|D_N|$. The size of this bound depends on cancellation lost in taking absolute values.
+
+### Failure at the endpoints {#sec-endpoints}
+
+::: {#prp-end}
+## Lebesgue constants
+
+For $p=1$ and $p=\infty$,
+$$
+\|S_N\|_{L^p\to L^p}=\|D_N\|_1\asymp\log(N+2).
+$$
+Here $\asymp$ means upper and lower bounds by positive constant multiples independent of $N$.
+:::
+
+::: {.proof}
+For $p=\infty$ test with $f(s)=\operatorname{sgn}D_N(-s)$. The output is continuous and takes value $\|D_N\|_1$ at zero, so its essential supremum is at least this large. For $p=1$ let $b_h$ be the indicator of $(-h,h)$ divided by its measure. Then $\|b_h\|_1=1$ and $b_h*D_N\to D_N$ uniformly as $h\downarrow0$ by uniform continuity for fixed $N$. These lower bounds match Young's inequality.
+
+For $0<s\le\pi$, $|D_N(s)|\le\min(2N+1,\pi/s)$. Integrating separately below and above $1/(N+1)$ gives the upper bound. For the lower bound use $\sin(s/2)\le s/2$ and set $v=(N+1/2)s$. For $N\ge1$,
+$$
+\|D_N\|_1\ge\frac2\pi\int_0^{(N+1/2)\pi}\frac{|\sin v|}{v}\,dv
+\ge\frac4{\pi^2}\sum_{k=1}^{N}\frac1k.
+$$
+On $[(k-1)\pi,k\pi]$ the integral of $|\sin v|$ is two and $1/v\ge1/(k\pi)$. The case $N=0$ follows from $D_0=1$.
+:::
+
+The test functions above depend on $N$. To obtain a **single** bad function, apply the uniform boundedness principle on each endpoint Banach space. There exists $f$ in that space with $\sup_N\|S_N f\|_p=\infty$. Such a sequence cannot converge in norm.
+
+## The M. Riesz theorem
+
+::: {#thm-riesz}
+## Bounded frequency projection
+
+For $1<p<\infty$ the operator $P_+$ retaining frequencies $n\ge0$ on trigonometric polynomials extends boundedly to $L^p(\mathbb T)$.
+:::
+
+We use this classical theorem without proof (see [Katznelson and Zygmund](references.qmd)). The following reduction explains exactly why a bound for one half-line controls all symmetric intervals.
+
+::: {#thm-lp}
+## Norm convergence of partial sums
+
+For $1<p<\infty$, $\sup_N\|S_N\|_{p\to p}<\infty$ and $S_N f\to f$ in $L^p$ for each $f\in L^p$.
+:::
+
+::: {.proof}
+Modulation $M_k f=e_k f$ is an isometry. The operator $M_kP_+M_{-k}$ retains frequencies $n\ge k$. Subtraction gives
+$$
+S_N=M_{-N}P_+M_N-M_{N+1}P_+M_{-(N+1)}.
+$$
+Check this on each exponential and extend by density, since both sides are bounded for fixed $N$. Hence $\|S_N\|\le2\|P_+\|=:C_p$. For any polynomial $P$ and $N$ at least its degree,
+$$
+\|S_N f-f\|_p\le \|S_N(f-P)\|_p+\|P-f\|_p
+\le(C_p+1)\|f-P\|_p.
+$$
+Density makes the right side arbitrarily small.
+:::
+
+Conversely, convergence for every $f$ implies uniform boundedness by the uniform boundedness principle. For finite $p$, density gives the reverse implication as above. In $L^\infty$ the density argument breaks down. For instance, any continuous $g$ with $\|g-u\|_\infty<1/2$ would have to approach zero and one from opposite sides of the jump with errors strictly below $1/2$. Continuity at zero rules this out.

@@ -1,0 +1,51 @@
+## Fejér means {#sec-fejer}
+
+The abrupt cutoff in @eq-dir gives equal weight to every retained frequency. Averaging successive cutoffs gradually reduces the weight near their edges.
+
+::: {#def-fejer}
+## Arithmetic means
+
+For $N\ge0$ the Fejér mean is
+$$
+\sigma_N f=\frac1{N+1}\sum_{k=0}^N S_k f
+=\sum_{|n|\le N}\left(1-\frac{|n|}{N+1}\right)\widehat f(n)e_n.
+$$
+Indeed frequency $n$ occurs in exactly $N+1-|n|$ summands when $|n|\le N$.
+:::
+
+::: {#lem-kernel}
+## A positive approximate identity
+
+We have $\sigma_N f=f*F_N$, where
+$$
+F_N(s)=\frac1{N+1}\left|\sum_{j=0}^N e^{ijs}\right|^2
+=\frac{\sin^2((N+1)s/2)}{(N+1)\sin^2(s/2)}.
+$$
+The kernels are nonnegative, have integral one, and satisfy $\int_{|s|\ge\delta} F_N\,dm\to0$ for each $0<\delta<\pi$.
+:::
+
+::: {.proof}
+Expanding the square counts pairs $(j,k)$ in $\{0,\ldots,N\}^2$ with $j-k=n$. Their number gives exactly the weights in @def-fejer. The constant coefficient is one. The geometric sum gives the quotient, interpreted at zero as $N+1$. On $\delta\le|s|\le\pi$ the quotient is at most $1/((N+1)\sin^2(\delta/2))$.
+:::
+
+::: {#thm-fejer}
+## Fejér approximation
+
+For $1\le p<\infty$, $\|\sigma_N f-f\|_p\to0$ for every $f\in L^p$. For continuous $f$ convergence is uniform.
+:::
+
+::: {.proof}
+Translations $\tau_s f(t)=f(t-s)$ are continuous in $s$ in each of these norms. For continuous functions this follows from uniform continuity. For finite $p$, approximate $f$ by a continuous $g$ and bound the translation difference by $2\|f-g\|_p+\|\tau_sg-g\|_p$.
+
+Given $\varepsilon>0$, choose $\delta$ so that $\|\tau_s f-f\|_p<\varepsilon$ for $|s|<\delta$. Positivity and mass one give
+$$
+\begin{aligned}
+\|\sigma_N f-f\|_p
+&\le\int_{\mathbb T} F_N(s)\|\tau_s f-f\|_p\,dm(s)\\
+&\le\varepsilon+2\|f\|_p\int_{|s|\ge\delta}F_N(s)\,dm(s).
+\end{aligned}
+$$
+Apply @lem-kernel and then let $\varepsilon\downarrow0$. The argument with the supremum norm applies to continuous $f$.
+:::
+
+Two consequences are worth recording. First, if all coefficients vanish then every Fejér mean is zero, giving another proof of @prp-unique. Second, $\|\sigma_N\|_{p\to p}\le1$ even at infinity by Young's inequality. Nevertheless $\|\sigma_Nu-u\|_\infty\ge1/2$ because each mean is continuous. This gives a concrete failure of the density step at infinity.

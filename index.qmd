@@ -1,0 +1,48 @@
+# Introduction {.unnumbered}
+
+A periodic signal is known through finitely many measurements. Each measurement records the amplitude and phase of a single frequency. How accurately can we reconstruct the signal as we increase the number of measurements?
+
+For a signal with a jump, even the meaning of *accuracy* matters. A continuous approximation can have arbitrarily small mean square error while remaining far from the signal in the uniform norm. We will estimate both errors for the same signal.
+
+## The circle and its measure
+
+Write $\mathbb T=\{e^{it}:-\pi\le t<\pi\}$ and identify $f(e^{it})$ with its $2\pi$-periodic representative $f(t)$. Throughout, Haar measure is normalized by $dm(t)=dt/(2\pi)$. Thus $m(\mathbb T)=1$ and
+$$
+\|f\|_p=\left(\int_{\mathbb T}|f|^p\,dm\right)^{1/p}
+\quad(1\le p<\infty),\qquad
+\|f\|_\infty=\operatorname*{ess\,sup}_{t\in\mathbb T}|f(t)|.
+$$
+Functions in $L^p$ are identified up to equality almost everywhere. At a specified point we choose a representative explicitly.
+
+## Measuring a frequency
+
+Put $e_n(t)=e^{int}$ for $n\in\mathbb Z$. The average of $e_k$ is zero unless $k=0$, in which case it is one. Consequently, if $P=\sum_{|k|\le M}a_ke_k$, multiplying by $e_{-n}$ and integrating extracts $a_n$ (understood as zero outside this range). This calculation suggests the following definitions for any integrable signal.
+
+- Its **Fourier coefficient** at frequency $n$ is
+  $$
+  \widehat f(n)=\int_{\mathbb T}f(t)e^{-int}\,dm(t).
+  $$
+- Its **formal Fourier series** is $f\sim\sum_{n\in\mathbb Z}\widehat f(n)e_n$. The symbol $\sim$ makes no assertion about convergence.
+- Its **symmetric partial sum** is $S_N f=\sum_{|n|\le N}\widehat f(n)e_n$ for integers $N\ge0$.
+
+## A first calculation
+
+Let $u=\mathbf 1_{(0,\pi)}$ on the circle, with value zero at the two endpoints. Its mean is $1/2$. For $n\ne0$,
+$$
+\widehat u(n)=\frac{1}{2\pi}\int_0^\pi e^{-int}\,dt
+=\frac{1-(-1)^n}{2\pi i n}.
+$$
+Pairing opposite frequencies gives
+$$
+S_Nu(t)=\frac12+\frac{2}{\pi}
+\sum_{\substack{1\le n\le N\\ n\ \mathrm{odd}}}\frac{\sin(nt)}{n}.
+$$
+Every partial sum takes the value $1/2$ at zero. Changing $u(0)$ changes none of the measurements. This is already a reason to distinguish convergence at a given point from recovery of an $L^p$ class.
+
+## How to read these notes
+
+1. [Fourier series](fourier-coefficients.qmd) develops uniqueness, orthogonal projection and the restrictions on coefficient sequences.
+2. [Convergence theorems](convergence.qmd) compares sharp truncation with averaging and separates norm estimates from maximal estimates.
+3. [Further topics](further-topics.qmd) connects the Hilbert transform to frequency projections and applies multipliers to the heat equation.
+
+The prerequisites are measure theory, basic Hilbert space theory and the uniform boundedness principle. The interpolation and maximal theorems used below are stated where needed. Each chapter ends with exercises and selected hints.

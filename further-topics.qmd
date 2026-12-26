@@ -1,0 +1,93 @@
+# Further topics {#sec-further}
+
+Partial sums erase frequencies outside an interval. Fejér means taper their amplitudes. Both procedures act diagonally on the exponentials. We now ask which other changes of the coefficients define bounded operators.
+
+## Fourier multipliers
+
+::: {#def-mult}
+## Multiplier
+
+Given $a:\mathbb Z\to\mathbb C$, put
+$$
+T_aP=\sum_n a(n)\widehat P(n)e_n
+$$
+for trigonometric polynomials $P$. For $1\le p<\infty$ call $a$ an $L^p$ multiplier if $\|T_aP\|_p\le C\|P\|_p$ for every such $P$. Density then gives a unique bounded extension.
+:::
+
+Testing on $e_n$ gives $|a(n)|\le C$ for every $n$. For $p=2$, Parseval gives the converse and the exact norm
+$$
+\|T_a\|_{2\to2}=\sup_n|a(n)|.
+$$
+Indeed $\|T_aP\|_2^2=\sum_n |a(n)|^2|\widehat P(n)|^2$. In contrast, the symbols $\mathbf 1_{[-N,N]}$ all have supremum one while their $L^1$ operator norms grow logarithmically by @prp-end.
+
+A useful sufficient condition is $a=\widehat K$ for $K\in L^1$. Fubini's theorem and the substitution $v=t-s$ give
+$$
+\widehat{K*f}(n)=\int K(s)e^{-ins}\,dm(s)
+\int f(v)e^{-inv}\,dm(v)=\widehat K(n)\widehat f(n).
+$$
+Absolute integrability follows from $\|K\|_1\|f\|_1<\infty$. Thus $T_a f=K*f$ and Young's inequality yields a bound $\|K\|_1$ on every $L^p$, including infinity via the convolution formula.
+
+## The periodic Hilbert transform
+
+::: {#def-hilbert}
+## Conjugate function operator
+
+Define $H$ on polynomials by $He_n=-i\operatorname{sgn}(n)e_n$, with $\operatorname{sgn}(0)=0$. Write $P_0 f=\widehat f(0)e_0$ for the projection onto constants.
+:::
+
+For $n>0$, write cosine and sine in terms of $e_n,e_{-n}$. We obtain $H\cos(nt)=\sin(nt)$ and $H\sin(nt)=-\cos(nt)$. On mean-zero $L^2$, $H$ is therefore an isometry with square $-I$. The constant term explains the correction in the next result.
+
+::: {#prp-h}
+## Projection onto nonnegative frequencies
+
+On polynomials,
+$$
+H^2=-I+P_0,\qquad P_+=\tfrac12(I+iH+P_0).
+$$ {#eq-proj}
+For $1<p<\infty$ boundedness of $H$ on $L^p$ is equivalent to boundedness of $P_+$.
+:::
+
+::: {.proof}
+The first symbol is $-\operatorname{sgn}(n)^2$. For the second identity the symbol on the right is one for $n>0$, zero for $n<0$, and $(1+0+1)/2=1$ at zero. Since $\|P_0 f\|_p\le\|f\|_p$, the second formula and $iH=2P_+-I-P_0$ give both implications by density.
+:::
+
+By @thm-riesz these operators are bounded in the indicated range. There is also a converse route from @thm-lp. On a polynomial, $M_NS_NM_{-N}$ retains frequencies in $[0,2N]$ and therefore eventually agrees with $P_+$. A uniform bound on $S_N$ then bounds $P_+$ on polynomials. This completes the equivalence of all three boundedness statements.
+
+### Connection with Hardy spaces
+
+For $1<p<\infty$ put $H^p(\mathbb T)=\{f\in L^p:\widehat f(n)=0\text{ for }n<0\}$. It is closed by continuity of coefficient functionals. Passing from polynomials to $L^p$ shows that $P_+ f$ retains exactly the nonnegative coefficients. By @prp-unique its range is $H^p(\mathbb T)$ and it fixes this subspace. If $f$ is real, $f+iHf=2P_+ f-P_0 f$ has no negative frequencies. For example, $\cos t+iH\cos t=e^{it}$.
+
+## Application to the heat equation
+
+Suppose the initial temperature on a circular wire is $f\in L^2$. We seek a periodic solution of $\partial_s v=\partial_t^2v$ for time $s>0$, approaching $f$ in $L^2$ as $s\downarrow0$. Since $\partial_t^2e_n=-n^2e_n$, the equation for the amplitude is $b_n'=-n^2 b_n$. This suggests
+$$
+v(s,t)=\sum_{n\in\mathbb Z}e^{-sn^2}\widehat f(n)e^{int}.
+$$ {#eq-heat}
+
+For any $s_0>0$ and integer $k\ge0$, Cauchy–Schwarz gives
+$$
+\sum_n(1+|n|)^k e^{-s_0n^2}|\widehat f(n)|
+\le\left(\sum_n(1+|n|)^{2k}e^{-2s_0n^2}\right)^{1/2}\|f\|_2.
+$$
+This finite bound justifies termwise differentiation of every order for $s\ge s_0$. Each term solves the equation. By @eq-parseval,
+$$
+\|v(s,\cdot)-f\|_2^2=\sum_n|e^{-sn^2}-1|^2|\widehat f(n)|^2\longrightarrow0
+$$
+by dominated convergence with majorant $|\widehat f(n)|^2$. The constant coefficient stays fixed. All other modes decay at least as fast as $e^{-s}$, so
+$$
+\|v(s,\cdot)-P_0f\|_2\le e^{-s}\|f-P_0f\|_2.
+$$
+For $f(t)=3+\cos t+2\sin(4t)$ the solution is $3+e^{-s}\cos t+2e^{-16s}\sin(4t)$. The fourth frequency decays sixteen times as fast in the exponent.
+
+## Exercises
+
+1. **Adjoints.** For bounded $a$ show that $T_a^*=T_{\overline a}$ on $L^2$. Deduce $H^*=-H$.
+2. **Projection.** Determine all bounded symbols for which $T_a$ is an orthogonal projection on $L^2$.
+3. **Analytic extension.** For $f\in H^2(\mathbb T)$ prove that $F(z)=\sum_{n\ge0}\widehat f(n)z^n$ is analytic for $|z|<1$ and that $F(re^{it})\to f(t)$ in $L^2$ as $r\uparrow1$.
+4. **Heat flow.** Let $U_sf=v(s,\cdot)$ in @eq-heat. Show $U_sU_r=U_{s+r}$, find its norm on mean-zero $L^2$, and prove uniqueness among smooth periodic solutions for positive time with the same $L^2$ initial limit.
+
+::: {.callout-note collapse="true"}
+## Hints for 3 and 4
+
+For 3, apply Cauchy–Schwarz with the geometric sequence $(r^n)$ and use dominated convergence on the squared coefficients. For 4, test the norm on $e_1$. For uniqueness, integrate the equation against $e_{-n}$, integrate twice by parts in space and solve the scalar differential equation using continuity of the coefficient at time zero.
+:::

@@ -1,0 +1,36 @@
+project:
+  type: book
+  post-render: clean-html.ts
+  output-dir: _site
+  resources: ["mathjax/**"]
+
+book:
+  title: "Fourier Analysis — Lecture Notes"
+  search: true
+  sidebar:
+    style: docked
+    collapse-level: 2
+  chapters:
+    - index.qmd
+    - fourier-coefficients.qmd
+    - convergence.qmd
+    - further-topics.qmd
+    - references.qmd
+
+format:
+  html:
+    theme: default
+    css: styles.css
+    html-math-method:
+      method: mathjax
+      url: mathjax/tex-svg-full.js
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    link-external-newwindow: true
+    smooth-scroll: false
+    grid:
+      sidebar-width: 255px
+      body-width: 750px
+      margin-width: 235px
+lang: en

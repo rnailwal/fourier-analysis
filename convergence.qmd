@@ -1,0 +1,40 @@
+# Convergence theorems {#sec-convergence}
+
+Two choices enter a convergence question. We choose a sequence of approximations, such as partial sums or their arithmetic means. We also choose how to measure its error.
+
+- **Norm convergence** of $g_N$ means $\|g_N-f\|_p\to0$.
+- **Pointwise convergence at $t$** means $g_N(t)\to f(t)$ for a specified representative. Convergence everywhere requires this at every point.
+- **Almost-everywhere convergence** allows one exceptional set of measure zero.
+- **Cesàro summation** replaces $g_N$ by $(g_0+\cdots+g_N)/(N+1)$. One must still specify the mode of convergence of these averages.
+
+For example, list the indicators of all half-open dyadic intervals in $[0,1)$, in order of increasing generation and from left to right within each generation. Their $L^p$ norms at level $k$ equal $2^{-k/p}$ for finite $p$, yet each point sees both zeros and ones infinitely often. Conversely $N^{1/p}\mathbf 1_{(0,1/N)}$ tends to zero everywhere but has constant $L^p$ norm one. A linear change of variable transfers both examples to the circle.
+
+{{< include _lp-convergence.qmd >}}
+
+{{< include _fejer-theorem.qmd >}}
+
+{{< include _carleson-hunt.qmd >}}
+
+## Summary
+
+Each **Yes** means convergence for every function in the indicated space. The last column concerns ordinary symmetric sums.
+
+| Space | $S_N$ in norm | $\sigma_N$ in norm | $S_N$ a.e. |
+|:---|:---|:---|:---|
+| $L^1$ | Not always | Yes | Not always |
+| $L^p$, $1<p<\infty$ | Yes | Yes | Yes |
+| $L^\infty$ | Not always | Not always | Yes |
+
+## Exercises
+
+1. **Necessity.** Prove that $\|S_N\|_{C\to C}=\|D_N\|_1$ by testing against $D_N/(|D_N|+\varepsilon)$. Deduce that some continuous function has unbounded partial sums at zero.
+2. **Cesàro convergence.** Prove directly that a norm-convergent sequence in a Banach space has averages converging to the same limit. Give a scalar counterexample to the converse.
+3. **A discontinuity.** Show that if a bounded periodic function has one-sided limits at $t$, its Fejér means there tend to their arithmetic mean. Apply this to $u$ at $\pi$.
+4. **The endpoint.** Prove that $\sigma_N f\to f$ in $L^\infty$ exactly when $f$ has a continuous representative.
+5. **Subsequences.** From $g_N\to f$ in $L^p$, $1\le p<\infty$, extract an almost-everywhere convergent subsequence. Explain why this falls short of @thm-ch.
+
+::: {.callout-note collapse="true"}
+## Hints for 3–5
+
+For 3, combine the two halves of the convolution using evenness of $F_N$ and apply the tail estimate away from the jump (on $|s|\ge\delta$). For 4, the supremum and essential supremum agree on continuous functions, so a Cauchy sequence there converges uniformly. For 5, choose $\sum_k\|g_{N_k}-f\|_p^p<\infty$ and integrate the sum of the pointwise powers.
+:::

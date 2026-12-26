@@ -1,0 +1,118 @@
+# Fourier series {#sec-series}
+
+The coefficient map replaces a function by a sequence. Three questions arise immediately. How fast must this sequence decay? Does it determine the function? Which sequences can occur? The Hilbert space case admits a particularly precise answer.
+
+## Integrable functions
+
+::: {#def-transform}
+## Fourier transform on the circle
+
+For $f\in L^1(\mathbb T)$ define $\mathcal Ff=(\widehat f(n))_{n\in\mathbb Z}$ by
+$$
+\widehat f(n)=\frac1{2\pi}\int_{-\pi}^{\pi} f(t)e^{-int}\,dt.
+$$ {#eq-coefficient}
+Write $c_0(\mathbb Z)$ for the sequences tending to zero as $|n|\to\infty$, equipped with the supremum norm.
+:::
+
+Since $|e_n|=1$, @eq-coefficient gives $|\widehat f(n)|\le\|f\|_1$. Taking $f=e_n$ shows that each coefficient functional has norm exactly one. In particular, $L^1$ approximation controls **all** coefficients simultaneously.
+
+::: {#lem-rl}
+## Riemann–Lebesgue
+
+The map $\mathcal F:L^1(\mathbb T)\to c_0(\mathbb Z)$ is a linear contraction.
+:::
+
+::: {.proof}
+Trigonometric polynomials form a self-adjoint algebra containing constants and separating points of the circle. By Stone–Weierstrass they are uniformly dense in $C(\mathbb T)$. Continuous functions are dense in $L^p$ for finite $p$ by regularity of Lebesgue measure, and $\|g\|_p\le\|g\|_\infty$. Thus trigonometric polynomials are dense in each such $L^p$.
+
+Given $\varepsilon>0$, take a polynomial $P$ of degree at most $M$ with $\|f-P\|_1<\varepsilon$. For $|n|>M$,
+$$
+|\widehat f(n)|=|\widehat{f-P}(n)|\le\|f-P\|_1<\varepsilon.
+$$
+The contraction estimate and linearity follow directly from the integral.
+:::
+
+::: {#prp-unique}
+## Uniqueness
+
+If $f,g\in L^1(\mathbb T)$ and $\widehat f(n)=\widehat g(n)$ for all integers $n$, then $f=g$ almost everywhere.
+:::
+
+::: {.proof}
+Set $h=f-g$. The functional $\varphi\mapsto\int h\varphi\,dm$ on $C(\mathbb T)$ has norm at most $\|h\|_1$ and vanishes on every $e_n$ since $\widehat h(-n)=0$. Density gives zero on all continuous functions. By uniqueness in the Riesz representation theorem for finite complex measures, $h\,dm$ is the zero measure. Uniqueness of its Radon–Nikodym derivative gives $h=0$ almost everywhere.
+:::
+
+Uniqueness tells us that the complete data identify the signal. It leaves open whether the particular reconstruction $S_N f$ is stable. In @sec-endpoints we will see why this distinction matters.
+
+## Square-integrable functions
+
+Equip $L^2$ with $\langle f,g\rangle=\int f\overline g\,dm$. Then $\widehat f(n)=\langle f,e_n\rangle$. Direct integration gives $\langle e_n,e_k\rangle=\delta_{nk}$, and density from the proof of @lem-rl gives completeness. Thus $(e_n)_{n\in\mathbb Z}$ is an orthonormal basis.
+
+::: {#thm-parseval}
+## Parseval and Riesz–Fischer
+
+For $f\in L^2$, the polynomial $S_N f$ uniquely minimizes $\|f-P\|_2$ among polynomials of degree at most $N$. Moreover $S_N f\to f$ in $L^2$ and
+$$
+\|f\|_2^2=\sum_{n\in\mathbb Z}|\widehat f(n)|^2.
+$$ {#eq-parseval}
+The Fourier transform maps $L^2(\mathbb T)$ isometrically onto $\ell^2(\mathbb Z)$.
+:::
+
+::: {.proof}
+Let $V_N$ be the span of $e_n$ for $|n|\le N$. The difference $f-S_N f$ is orthogonal to each generator. Hence for $P\in V_N$,
+$$
+\|f-P\|_2^2=\|f-S_N f\|_2^2+\|S_N f-P\|_2^2.
+$$
+This proves minimality and uniqueness. Given $\varepsilon>0$, choose a polynomial $P$ within $\varepsilon$ of $f$. For all $N$ at least its degree the minimum is below $\varepsilon$. Taking $P=0$ in the identity and passing to the limit proves @eq-parseval by orthonormality.
+
+For surjectivity take $a\in\ell^2$ and put $P_N=\sum_{|n|\le N}a_ne_n$. When $M>N$,
+$$
+\|P_M-P_N\|_2^2=\sum_{N<|n|\le M}|a_n|^2\longrightarrow0
+\quad(N,M\to\infty).
+$$
+Completeness gives an $L^2$ limit $f$. Each coefficient functional is continuous on $L^2$ by Cauchy–Schwarz, so $\widehat f(n)=a_n$ for every fixed $n$.
+:::
+
+### The error for a jump
+
+For the introductory step function $u$, @eq-parseval gives
+$$
+\frac12=\frac14+\frac{2}{\pi^2}\sum_{j=0}^\infty\frac1{(2j+1)^2},
+\qquad
+\|u-S_Nu\|_2^2=\frac2{\pi^2}
+\sum_{\substack{n>N\\ n\ \mathrm{odd}}}n^{-2}.
+$$
+The first equality evaluates the odd reciprocal-square sum as $\pi^2/8$. The second yields $\|u-S_Nu\|_2\le\sqrt{2}/(\pi\sqrt N)$ for $N\ge1$ by integral comparison. The fixed discrepancy at zero is invisible to this norm.
+
+## Coefficients in other spaces
+
+On our probability space Hölder's inequality gives $\|f\|_r\le\|f\|_p$ for $1\le r\le p\le\infty$. Thus @lem-rl and @prp-unique apply throughout the scale. For $p\ge2$ we additionally have $\|\widehat f\|_2=\|f\|_2\le\|f\|_p$.
+
+::: {#thm-hy}
+## Hausdorff–Young
+
+If $1\le p\le2$ and $1/p+1/q=1$, then $\|\widehat f\|_{\ell^q}\le\|f\|_p$.
+:::
+
+::: {.proof}
+For fixed $M$, restrict the output to $|n|\le M$ with counting measure. The resulting linear operator has bounds one from $L^1$ to $\ell^\infty$ and from $L^2$ to $\ell^2$. The Riesz–Thorin interpolation theorem gives bound one at interpolated reciprocal exponents
+$$
+1/p=1-\theta/2,\qquad 1/q=\theta/2,\qquad 0\le\theta\le1.
+$$
+The bounds are independent of $M$. Let $M\to\infty$, using monotone convergence for finite $q$ and the supremum for $q=\infty$.
+:::
+
+For $1\le p<2$ choose $1/2\le\alpha<1/p$. The periodic function $|t|^{-\alpha}$ on $0<|t|\le\pi$ belongs to $L^p$ but lies outside $L^2$. Its coefficients cannot be square summable. Otherwise @thm-parseval would produce an $L^2$ function with those coefficients, contradicting @prp-unique.
+
+## Exercises
+
+1. **Translations.** For $\tau_h f(t)=f(t-h)$ compute $\widehat{\tau_h f}(n)$. For $n\ne0$ take $h=\pi/n$ and deduce @lem-rl from continuity of translations in $L^1$.
+2. **Best approximation.** Show that the unique best approximation of $u$ from $V_2$ is $1/2+(2/\pi)\sin t$. Find the exact squared error.
+3. **Polarization.** Prove $\langle f,g\rangle=\sum_n\widehat f(n)\overline{\widehat g(n)}$ for $f,g\in L^2$ and justify absolute convergence.
+4. **Range.** For $2<p\le\infty$ exhibit an $\ell^2$ sequence outside $\mathcal F(L^p)$.
+
+::: {.callout-note collapse="true"}
+## Hints for 1 and 4
+
+For 1, $2|\widehat f(n)|\le\|f-\tau_{\pi/n} f\|_1$. Approximate by continuous functions and use translation invariance. For 4, use the coefficients of $|t|^{-\alpha}$ with $1/p<\alpha<1/2$ and apply uniqueness.
+:::

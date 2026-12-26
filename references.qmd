@@ -1,0 +1,15 @@
+# References {.unnumbered}
+
+## Textbooks
+
+1. E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*. Princeton Lectures in Analysis, vol. 1, Princeton University Press, 2003. A first reading for the kernels in [Chapter 2](convergence.qmd) and the heat equation.
+2. Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed. Cambridge University Press, 2004. For Fourier coefficients, uniqueness, convolution and harmonic analysis on the circle.
+3. A. Zygmund, *Trigonometric Series*, 3rd ed., vols. I and II. Cambridge University Press, 2002. For conjugate functions, summability and classical convergence theory.
+
+## Pointwise convergence {#pointwise-convergence}
+
+- A. Kolmogoroff, “Une série de Fourier–Lebesgue divergente presque partout,” *Fundamenta Mathematicae* **4** (1923), 324–328. The integrable endpoint.
+- L. Carleson, “On convergence and growth of partial sums of Fourier series,” *Acta Mathematica* **116** (1966), 135–157. The square-integrable case.
+- R. A. Hunt, “On the convergence of Fourier series,” in *Orthogonal Expansions and Their Continuous Analogues*, Southern Illinois University Press, 1968, 235–255. Extension to $1<p<\infty$.
+
+Return to [almost-everywhere convergence](convergence.qmd#thm-ch).

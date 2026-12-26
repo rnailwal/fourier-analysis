@@ -1,0 +1,37 @@
+## Almost-everywhere convergence
+
+A norm estimate for each $S_N$ lets the exceptional set vary with $N$. To control all large indices at once we consider the measurable maximal function $S^*f(t)=\sup_{N\ge0}|S_N f(t)|$.
+
+::: {#thm-ch}
+## Carleson–Hunt
+
+For $1<p<\infty$ there is a constant $A_p$ such that $\|S^*f\|_p\le A_p\|f\|_p$. Consequently $S_N f(t)\to f(t)$ almost everywhere.
+:::
+
+We take the deep maximal estimate as an input. See the [original papers](references.qmd#pointwise-convergence) for the $L^2$ breakthrough and the extension to other exponents.
+
+::: {.proof}
+## Deduction of almost-everywhere convergence
+
+Write $E(t)=\limsup_N|S_N f(t)-f(t)|$. Since $S_N P=P$ eventually for every polynomial $P$,
+$$
+E(t)\le S^*(f-P)(t)+|f(t)-P(t)|.
+$$
+Hence $\|E\|_p\le(A_p+1)\|f-P\|_p$. Taking the infimum over polynomials gives $\|E\|_p=0$, as required.
+:::
+
+Every bounded function on the circle belongs to $L^2$, so almost-everywhere convergence holds for $L^\infty$ as well. At $p=1$, Kolmogorov constructed an integrable function with partial sums diverging almost everywhere. This last assertion is a separate theorem. The unbounded operator norms in @prp-end alone do not imply it.
+
+### Convergence at a prescribed point
+
+Suppose $f\in L^1$ and $a\in\mathbb C$ satisfy
+$$
+\int_0^\pi\frac{|f(t+s)+f(t-s)-2a|}{s}\,ds<\infty.
+$$
+Then $S_N f(t)\to a$. Indeed, by evenness and normalization of $D_N$,
+$$
+S_N f(t)-a=\frac1{2\pi}\int_0^\pi
+\frac{f(t+s)+f(t-s)-2a}{\sin(s/2)}
+\sin((N+1/2)s)\,ds.
+$$
+The quotient is integrable because $\sin(s/2)\ge s/\pi$. Expand the sine of the sum into integer-frequency sine and cosine terms with bounded factors $\cos(s/2)$ and $\sin(s/2)$. Extend their amplitudes by zero to $(-\pi,0)$ and apply @lem-rl. This criterion applies with $a=f(t)$ at a locally Hölder continuous point, and with $a=1/2$ at either jump of $u$.
